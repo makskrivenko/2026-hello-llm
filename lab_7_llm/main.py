@@ -5,7 +5,7 @@ Working with Large Language Models.
 """
 
 # pylint: disable=too-few-public-methods, undefined-variable, too-many-arguments, super-init-not-called
-from collections.abc import Iterable, Sequence
+from typing import Iterable, Sequence
 from pathlib import Path
 
 import pandas as pd
