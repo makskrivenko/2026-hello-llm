@@ -16,7 +16,12 @@ from lab_7_llm.main import (
 )
 
 
-def print_data_info(data_info) -> None:
+def print_data_info(data_info: dict | None) -> None:
+    """
+    Prints info
+    """
+    if data_info is None:
+        return
     print()
     for key, value in data_info.items():
         print(f"{key}: {value}")
@@ -33,6 +38,8 @@ def main() -> None:
 
     importer = RawDataImporter(settings.parameters.dataset)
     importer.obtain()
+    if importer.raw_data is None:
+        return
 
     preprocessor = RawDataPreprocessor(importer.raw_data)
     data_info = preprocessor.analyze()
